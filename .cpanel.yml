@@ -1,0 +1,9 @@
+# cPanel deploy file 
+
+# Old layout used to copy root files; current static site is in /public.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/fivedata/public_html
+    - /bin/cp -r public/* $DEPLOYPATH
+    - /usr/bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} \;
+    - /usr/bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} \;

@@ -1,0 +1,17 @@
+.claude/*
+node_modules/
+
+# Env / secrets (never commit)
+.env
+.env.*
+.dev.vars
+*.pem
+
+# Local helpers
+serve_https.py
+
+# Repoagent logs
+.repoagent/
+.superpowers/
+
+
