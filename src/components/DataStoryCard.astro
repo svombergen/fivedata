@@ -1,0 +1,45 @@
+---
+interface Props {
+  projectId: string;
+}
+const { projectId } = Astro.props;
+
+import en from '../i18n/en.json';
+const e = en as Record<string, string>;
+---
+<div class="bg-slate-900/85 p-5 rounded-lg border border-slate-700 h-full">
+  <p class="text-emerald-500 text-xs tracking-[0.2em] uppercase mb-4" data-i18n="section.datastory">
+    Data story
+  </p>
+  <div class="flex flex-col gap-3">
+    <div class="bg-slate-800 rounded p-3">
+      <p class="text-slate-500 text-xs uppercase tracking-wide mb-1" data-i18n="section.input">Input</p>
+      <p
+        class="text-slate-300 text-sm leading-relaxed"
+        data-i18n={`project.${projectId}.input`}
+      >
+        {e[`project.${projectId}.input`]}
+      </p>
+    </div>
+    <p class="text-center text-emerald-500 text-lg leading-none">↓</p>
+    <div class="bg-slate-800 rounded p-3">
+      <p class="text-slate-500 text-xs uppercase tracking-wide mb-1" data-i18n="section.output">Output</p>
+      <p
+        class="text-slate-300 text-sm leading-relaxed"
+        data-i18n={`project.${projectId}.output`}
+      >
+        {e[`project.${projectId}.output`]}
+      </p>
+    </div>
+    <p class="text-center text-emerald-500 text-lg leading-none">↓</p>
+    <div class="bg-emerald-900/25 border border-emerald-900 rounded p-3">
+      <p class="text-slate-500 text-xs uppercase tracking-wide mb-1" data-i18n="section.result">Result</p>
+      <p
+        class="text-emerald-400 text-sm font-semibold"
+        data-i18n={`project.${projectId}.result`}
+      >
+        {e[`project.${projectId}.result`]}
+      </p>
+    </div>
+  </div>
+</div>
