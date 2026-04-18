@@ -1,0 +1,48 @@
+---
+---
+<section id="about" class="bg-slate-900 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="text-emerald-500 text-xs tracking-[0.3em] uppercase mb-8" data-i18n="about.title">
+      About
+    </p>
+    <div class="flex flex-col md:flex-row gap-12 items-start">
+      <div class="flex-shrink-0">
+        <img
+          src="/avatar/me.jpg"
+          alt="Steven van Ombergen"
+          class="w-32 h-32 rounded-full object-cover border-2 border-emerald-900"
+        />
+      </div>
+      <div class="flex-1">
+        <p
+          class="text-slate-300 text-lg leading-relaxed mb-8 max-w-2xl"
+          data-i18n="about.bio"
+        >
+          Freelance Data &amp; AI consultant based in the Netherlands. I design and build data warehouses,
+          machine learning systems, and open-source data stacks for financial services and media organisations.
+          Currently building the data platform for the Netherlands Institute for Sound and Vision.
+        </p>
+        <p class="text-emerald-500 text-xs tracking-[0.2em] uppercase mb-4" data-i18n="about.skills.label">
+          Skills
+        </p>
+        <div class="flex flex-wrap gap-2 mb-8">
+          {[
+            'Azure Data Factory', 'Azure SQL Database', 'Azure Data Lake', 'Azure DevOps',
+            'Python', 'scikit-learn', 'NLP', 'MLflow',
+            'Apache Airflow', 'PostgreSQL', 'dbt', 'Docker', 'Elasticsearch',
+          ].map(skill => (
+            <span class="bg-slate-800 text-slate-300 border border-slate-700 text-xs px-3 py-1 rounded-full">
+              {skill}
+            </span>
+          ))}
+        </div>
+        <div class="inline-flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="text-emerald-400 text-sm" data-i18n="about.availability">
+            Available for projects
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
