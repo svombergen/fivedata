@@ -1,5 +1,7 @@
 .claude/*
 node_modules/
+.astro/
+# dist/ is intentionally NOT ignored — committed for cPanel deployment
 
 # Env / secrets (never commit)
 .env
