@@ -951,7 +951,7 @@ git commit -m "feat: add About section with avatar, skills, and availability"
           <span>steven@fivedata.nl</span>
         </a>
         <a
-          href="https://linkedin.com/in/TODO"
+          href="https://www.linkedin.com/in/steven-van-ombergen-0bb62a8/"
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center gap-3 text-slate-300 hover:text-emerald-400 transition-colors"
@@ -960,7 +960,7 @@ git commit -m "feat: add About section with avatar, skills, and availability"
           <span>LinkedIn</span>
         </a>
         <a
-          href="https://github.com/TODO"
+          href="https://github.com/svombergen/"
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center gap-3 text-slate-300 hover:text-emerald-400 transition-colors"
