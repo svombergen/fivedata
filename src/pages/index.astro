@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import ProjectSection from '../components/ProjectSection.astro';
 import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
 import { projects } from '../data/projects';
 ---
 <Base>
@@ -14,5 +15,6 @@ import { projects } from '../data/projects';
       {projects.map(project => <ProjectSection project={project} />)}
     </div>
     <About />
+    <Contact />
   </main>
 </Base>
