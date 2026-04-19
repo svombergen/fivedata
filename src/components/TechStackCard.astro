@@ -1,0 +1,31 @@
+---
+interface Props {
+  pipeline: string[];
+  badges: string[];
+}
+const { pipeline, badges } = Astro.props;
+---
+<div class="bg-slate-900/90 p-5 rounded-lg border border-slate-700 h-full">
+  <p class="text-emerald-500 text-xs tracking-[0.2em] uppercase mb-4" data-i18n="section.techstack">
+    Tech stack
+  </p>
+  <div class="flex flex-wrap items-center gap-2 mb-5">
+    {pipeline.map((step, i) => (
+      <>
+        <div class="bg-slate-800 border border-emerald-900 rounded px-3 py-1.5 text-emerald-400 text-xs whitespace-nowrap">
+          {step}
+        </div>
+        {i < pipeline.length - 1 && (
+          <span class="text-slate-600 text-sm">→</span>
+        )}
+      </>
+    ))}
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {badges.map(badge => (
+      <span class="bg-emerald-900/40 text-emerald-400 border border-emerald-900 text-xs px-3 py-1 rounded-full">
+        {badge}
+      </span>
+    ))}
+  </div>
+</div>

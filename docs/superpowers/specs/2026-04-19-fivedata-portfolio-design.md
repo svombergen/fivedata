@@ -71,7 +71,7 @@ Each project is a full-viewport-height section. Structure:
 - **Data story card**: Input block → Output block → Result block (with green highlight on the result metric)
 
 ### 4. About
-- Avatar / photo
+- Avatar: `public/avatar/me.jpg`
 - Short bio (2–3 sentences)
 - Skills list
 - Availability badge (e.g. "Available for projects — Q3 2026")
@@ -80,8 +80,8 @@ Each project is a full-viewport-height section. Structure:
 - Email link
 - LinkedIn
 - GitHub
-- Single CTA button: `Get in touch`
-- No contact form (static site)
+- Contact form: Name · Email · Message · Send button (HTML form, action TBD — wired up later to a service such as Formspree or custom backend)
+- Form ships as UI-complete but non-functional until action is configured
 
 ---
 
@@ -147,7 +147,7 @@ Build locally → `npm run build` → commit `dist/` → push → cPanel pulls a
 
 ## Out of Scope
 
-- Contact form (no backend)
+- Contact form backend integration (form UI is in scope; action endpoint is not)
 - Blog / case study pages
 - CMS integration
 - Analytics (can be added later as a script tag)

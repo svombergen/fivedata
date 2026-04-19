@@ -1,0 +1,46 @@
+---
+import en from '../i18n/en.json';
+import nl from '../i18n/nl.json';
+
+const translations = { en, nl };
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fivedata — Data & AI Consulting</title>
+    <meta name="description" content="Steven van Ombergen — Data & AI consultant specialising in Azure data warehousing, machine learning, and open-source data stacks." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-900 text-white antialiased" style="font-family: 'Inter', system-ui, sans-serif;">
+    <slot />
+    <script define:vars={{ translations }}>
+      window.__fd_t = translations;
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        localStorage.setItem('fivedata-lang', lang);
+        const dict = window.__fd_t[lang];
+        if (!dict) return;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        const enBtn = document.getElementById('lang-en');
+        const nlBtn = document.getElementById('lang-nl');
+        if (enBtn) enBtn.className = lang === 'en' ? 'text-emerald-400 font-semibold' : 'text-slate-400 hover:text-white';
+        if (nlBtn) nlBtn.className = lang === 'nl' ? 'text-emerald-400 font-semibold' : 'text-slate-400 hover:text-white';
+      }
+
+      window.setLang = setLang;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const saved = localStorage.getItem('fivedata-lang') || 'en';
+        setLang(saved);
+      });
+    </script>
+  </body>
+</html>

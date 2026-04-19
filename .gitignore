@@ -1,5 +1,7 @@
 .claude/*
 node_modules/
+.astro/
+# dist/ is intentionally NOT ignored — committed for cPanel deployment
 
 # Env / secrets (never commit)
 .env
@@ -10,8 +12,7 @@ node_modules/
 # Local helpers
 serve_https.py
 
-# Repoagent logs
 .repoagent/
 .superpowers/
-
+docs/
 
