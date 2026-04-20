@@ -34,11 +34,12 @@ const e = en as Record<string, string>;
     <p class="text-center text-emerald-500 text-lg leading-none">↓</p>
     <div class="bg-emerald-900/25 border border-emerald-900 rounded p-3">
       <p class="text-slate-500 text-xs uppercase tracking-wide mb-1" data-i18n="section.result">Result</p>
-      <p
-        class="text-emerald-400 text-sm font-semibold"
-        data-i18n={`project.${projectId}.result`}
-      >
-        {e[`project.${projectId}.result`]}
+      <p class="text-emerald-400 text-sm font-semibold" data-i18n={`project.${projectId}.result`}>
+        {e[`project.${projectId}.result`].split(/(https?:\/\/\S+)/).map((part) =>
+          part.match(/^https?:\/\//) ? (
+            <a href={part} target="_blank" rel="noopener noreferrer" class="underline hover:text-emerald-300 transition-colors">{part}</a>
+          ) : part
+        )}
       </p>
     </div>
   </div>

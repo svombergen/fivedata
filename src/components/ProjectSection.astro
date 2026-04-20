@@ -34,9 +34,8 @@ const e = en as Record<string, string>;
         {e[`project.${project.id}.description`]}
       </p>
       <div class="grid md:grid-cols-2 gap-6">
-        <TechStackCard pipeline={project.pipeline} badges={project.techBadges} />
+        <TechStackCard pipeline={project.pipeline} badges={project.techBadges} screenshots={project.screenshots} liveUrl={project.liveUrl} />
         <DataStoryCard projectId={project.id} />
-      </div>
     </div>
   </div>
 </section>

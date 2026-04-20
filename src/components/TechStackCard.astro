@@ -1,26 +1,70 @@
 ---
+import { techIcons } from '../data/techIcons';
+
 interface Props {
   pipeline: string[];
   badges: string[];
+  screenshots?: string[];
+  liveUrl?: string;
 }
-const { pipeline, badges } = Astro.props;
+const { badges, screenshots, liveUrl } = Astro.props;
 ---
 <div class="bg-slate-900/90 p-5 rounded-lg border border-slate-700 h-full">
+  <!-- Screenshots -->
+  {screenshots && screenshots.length > 0 && (
+    <div class="flex gap-2 mb-5">
+      {screenshots.map((src, i) => (
+        liveUrl ? (
+          <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="group relative block rounded overflow-hidden border border-slate-700 hover:border-emerald-500 transition-colors flex-1">
+            <img src={src} alt={`Screenshot ${i + 1}`} class="w-full h-28 object-cover object-top" />
+            {i === 0 && (
+              <div class="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="text-white text-xs font-semibold tracking-widest uppercase flex items-center gap-1">
+                  View live
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </span>
+              </div>
+            )}
+          </a>
+        ) : (
+          <div class="rounded overflow-hidden border border-slate-700 flex-1">
+            <img src={src} alt={`Screenshot ${i + 1}`} class="w-full h-28 object-cover object-top" />
+          </div>
+        )
+      ))}
+    </div>
+  )}
   <p class="text-emerald-500 text-xs tracking-[0.2em] uppercase mb-4" data-i18n="section.techstack">
     Tech stack
   </p>
-  <div class="flex flex-wrap items-center gap-2 mb-5">
-    {pipeline.map((step, i) => (
-      <>
-        <div class="bg-slate-800 border border-emerald-900 rounded px-3 py-1.5 text-emerald-400 text-xs whitespace-nowrap">
-          {step}
+  <!-- Icon row -->
+  <div class="flex flex-wrap gap-4 mb-5 items-center">
+    {badges.map(badge => {
+      const icon = techIcons[badge];
+      return icon ? (
+        <div class="flex flex-col items-center gap-1 group" title={badge}>
+          <svg
+            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            fill={icon.color}
+            xmlns="http://www.w3.org/2000/svg"
+            class="opacity-80 group-hover:opacity-100 transition-opacity"
+          >
+            <path d={icon.path} />
+          </svg>
+          <span class="text-slate-500 text-[9px] leading-none text-center max-w-[48px] truncate group-hover:text-slate-300 transition-colors">
+            {badge}
+          </span>
         </div>
-        {i < pipeline.length - 1 && (
-          <span class="text-slate-600 text-sm">→</span>
-        )}
-      </>
-    ))}
+      ) : null;
+    })}
   </div>
+  <!-- Keyword pills -->
   <div class="flex flex-wrap gap-2">
     {badges.map(badge => (
       <span class="bg-emerald-900/40 text-emerald-400 border border-emerald-900 text-xs px-3 py-1 rounded-full">
