@@ -1,7 +1,9 @@
 {
   "nav.projects": "Projects",
   "nav.about": "About",
+  "nav.contact": "Contact",
   "hero.role": "Data & AI",
+  "hero.hook": "Looking for that near-impossible allrounder for your data project?",
   "hero.tagline": "Experts in all facets of data projects, from source to dashboard, including modeling and analytics.",
   "hero.cta.projects": "View projects",
   "hero.cta.contact": "Contact",

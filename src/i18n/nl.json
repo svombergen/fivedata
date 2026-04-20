@@ -1,7 +1,9 @@
 {
   "nav.projects": "Projecten",
   "nav.about": "Over mij",
+  "nav.contact": "Contact",
   "hero.role": "Data & AI",
+  "hero.hook": "Op zoek naar die bijna onmogelijke allrounder voor uw dataproject?",
   "hero.tagline": "Experts in alle facetten van dataprojecten, van bron tot dashboard, inclusief modellering en analytics.",
   "hero.cta.projects": "Bekijk projecten",
   "hero.cta.contact": "Contact",
