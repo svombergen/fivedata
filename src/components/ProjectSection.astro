@@ -2,6 +2,7 @@
 import type { Project } from '../data/projects';
 import TechStackCard from './TechStackCard.astro';
 import DataStoryCard from './DataStoryCard.astro';
+import RoleCard from './RoleCard.astro';
 import en from '../i18n/en.json';
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
 }
 const { project } = Astro.props;
 const e = en as Record<string, string>;
+const metaKey = `project.${project.id}.meta`;
+const hasMeta = Boolean(e[metaKey]);
 ---
 <section
   id={project.id}
@@ -20,22 +23,85 @@ const e = en as Record<string, string>;
     style="background: linear-gradient(90deg, rgba(15,23,42,1) 0%, rgba(15,23,42,0.88) 45%, rgba(15,23,42,0.15) 100%);"
   >
     <div class="max-w-6xl mx-auto px-6 py-24 w-full">
-      <p class="text-emerald-500 text-xs tracking-[0.3em] uppercase mb-3">{project.number}</p>
-      <h2
-        class="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight"
-        data-i18n={`project.${project.id}.title`}
-      >
-        {e[`project.${project.id}.title`]}
-      </h2>
+      {hasMeta ? (
+        <p class="mb-3 meta-line">
+          <span class="meta-number">{project.number}</span>
+          <span class="meta-divider">|</span>
+          <span class="meta-text" data-i18n={metaKey}>{e[metaKey]}</span>
+        </p>
+      ) : (
+        <p class="text-emerald-500 text-xs tracking-[0.3em] uppercase mb-3">{project.number}</p>
+      )}
+      <div class="flex items-center gap-4 mb-4 flex-wrap">
+        <h2
+          class="text-4xl md:text-5xl font-bold text-white leading-tight"
+          data-i18n={`project.${project.id}.title`}
+        >
+          {e[`project.${project.id}.title`]}
+        </h2>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="live-pill"
+          >
+            live ↗
+          </a>
+        )}
+      </div>
       <p
         class="text-slate-400 text-lg max-w-xl mb-12"
         data-i18n={`project.${project.id}.description`}
       >
         {e[`project.${project.id}.description`]}
       </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        <TechStackCard pipeline={project.pipeline} badges={project.techBadges} screenshots={project.screenshots} liveUrl={project.liveUrl} />
-        <DataStoryCard projectId={project.id} />
+      {project.type === 'role' ? (
+        <RoleCard project={project} />
+      ) : (
+        <div class="grid md:grid-cols-2 gap-6">
+          <TechStackCard pipeline={project.pipeline ?? []} badges={project.techBadges} screenshots={project.screenshots} liveUrl={project.liveUrl} />
+          <DataStoryCard projectId={project.id} />
+        </div>
+      )}
     </div>
   </div>
 </section>
+
+<style>
+  .meta-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+  }
+
+  .meta-number {
+    color: #34d399;
+  }
+
+  .meta-divider {
+    color: #334155;
+    margin: 0 0.6rem;
+  }
+
+  .meta-text {
+    color: #94a3b8;
+  }
+
+  .live-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #34d399;
+    border: 1px solid #1f5e4c;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .live-pill:hover {
+    background: #10b981;
+    color: #06231a;
+  }
+</style>
